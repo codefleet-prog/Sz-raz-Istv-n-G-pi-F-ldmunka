@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Száraz István Gépi Földmunka — Pontos földmunka, megbízható kivitelezés</title>
+  <meta name="description" content="Saját kezelésű gépi földmunka: alapásás, tereprendezés, közmű árokásás, bontás és anyagszállítás. Időre, pontosan, fix áron." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/png" href="logo-256.png" />
+  <link rel="apple-touch-icon" href="logo-256.png" />
+  <meta property="og:title" content="Száraz István Gépi Földmunka" />
+  <meta property="og:description" content="Pontos földmunka, megbízható kivitelezés. +36 30 342 9310" />
+  <meta property="og:image" content="logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            display: ['Manrope', 'Inter', 'ui-sans-serif'],
+            poster: ['Anton', 'Manrope', 'Inter', 'ui-sans-serif'],
+          },
+          colors: {
+            ink: { 1000:'#050505', 950:'#0A0A0A', 900:'#101010', 800:'#161616', 700:'#1F1F1F', 600:'#2A2A2A', 500:'#3A3A3A' },
+            cream: { 50:'#FAF7F0', 100:'#F5F1E8', 200:'#E9E3D2', 300:'#C9C2AE' },
+            red: { 50:'#FEF2F2', 100:'#FEE2E2', 400:'#F87171', 500:'#EF4444', 600:'#DC2626', 700:'#B91C1C', 800:'#991B1B', 900:'#7F1D1D' },
+            ember: { 400:'#FB923C', 500:'#F97316', 600:'#EA580C' },
+            gold: { 400:'#F59E0B', 500:'#D97706' },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-out-quart: cubic-bezier(.165,.84,.44,1);
+      --ease-out-quint: cubic-bezier(.23,1,.32,1);
+      --ease-spring: cubic-bezier(.34,1.56,.64,1);
+      --dur-1:120ms; --dur-2:180ms; --dur-3:240ms; --dur-5:480ms; --dur-6:700ms;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',system-ui,sans-serif; background:#0A0A0A; color:#F5F1E8; }
+    .font-display { font-family:'Manrope',sans-serif; letter-spacing:-0.02em; }
+    .font-poster  { font-family:'Anton','Manrope',sans-serif; letter-spacing:0; text-transform:uppercase; }
+
+    /* ── backgrounds ── */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(245,241,232,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(245,241,232,.04) 1px,transparent 1px);
+      background-size:56px 56px;
+    }
+    .stripes { background-image:repeating-linear-gradient(135deg,#DC2626 0 14px,#0A0A0A 14px 28px); }
+
+    /* ── glow ── */
+    .glow-red { box-shadow:0 24px 60px -20px rgba(220,38,38,.55),0 0 0 1px rgba(220,38,38,.3) inset; }
+
+    /* ══ BLOOM: scale+blur+fade reveal ══ */
+    .bloom {
+      opacity:0; filter:blur(8px); transform:scale(0.9) translateY(14px);
+      transition: opacity var(--dur-6) var(--ease-out-quint),
+                  filter  var(--dur-6) var(--ease-out-quint),
+                  transform var(--dur-6) var(--ease-out-quint);
+      will-change:opacity,filter,transform;
+    }
+    .bloom.in { opacity:1; filter:blur(0); transform:scale(1) translateY(0); }
+
+    .bloom-r {
+      opacity:0; filter:blur(8px); transform:translateX(-32px);
+      transition: opacity var(--dur-6) var(--ease-out-quint),
+                  filter  var(--dur-6) var(--ease-out-quint),
+                  transform var(--dur-6) var(--ease-out-quint);
+    }
+    .bloom-r.in { opacity:1; filter:blur(0); transform:translateX(0); }
+
+    .bloom-l {
+      opacity:0; filter:blur(8px); transform:translateX(32px);
+      transition: opacity var(--dur-6) var(--ease-out-quint),
+                  filter  var(--dur-6) var(--ease-out-quint),
+                  transform var(--dur-6) var(--ease-out-quint);
+    }
+    .bloom-l.in { opacity:1; filter:blur(0); transform:translateX(0); }
+
+    /* stagger */
+    .stagger { transition-delay:calc(var(--i,0)*80ms); }
+
+    /* ══ HERO BLOOM: initial state only — JS drives values continuously ══ */
+    .hero-bloom {
+      display:inline-block;
+      opacity:0; filter:blur(20px); transform:scale(0.55);
+      will-change:opacity,filter,transform;
+    }
+
+    /* ══ LOGO MORPHER (fixed, JS-driven) ══ */
+    #logo-morpher {
+      position:fixed; pointer-events:none; z-index:45;
+      will-change:left,top,width,height;
+    }
+    #logo-morpher img { width:100%; height:100%; object-fit:contain; display:block; }
+
+    /* ── buttons ── */
+    .btn-cta { transition:transform var(--dur-2) var(--ease-out-quart), box-shadow var(--dur-3) var(--ease-out-quart); }
+    .btn-cta:hover  { transform:translateY(-2px) scale(1.025); }
+    .btn-cta:active { transform:translateY(0) scale(.985); transition-duration:var(--dur-1); }
+
+    /* ── card lift + icon flip ── */
+    .card-lift { transition:transform var(--dur-3) var(--ease-out-quart), border-color var(--dur-3), box-shadow var(--dur-3); }
+    .card-lift:hover { transform:translateY(-5px); }
+    .card-lift:hover .card-icon { transform:scale(1.18) rotate(-10deg); }
+    .card-icon { transition:transform var(--dur-3) var(--ease-spring); }
+
+    /* ── image zoom ── */
+    .zoom-img { transition:transform 700ms var(--ease-out-quint); }
+    .zoom-wrap:hover .zoom-img { transform:scale(1.08); }
+
+    /* ── marquee ── */
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-track { animation:marquee 38s linear infinite; }
+    .marquee-pause:hover .marquee-track { animation-play-state:paused; }
+
+    /* ── scroll progress ── */
+    .progress { transform-origin:0 50%; transform:scaleX(0); transition:transform 80ms linear; }
+
+    /* ── label tag with animated leading bar ── */
+    .label-tag {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:.65rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase;
+    }
+    .label-tag::before {
+      content:''; display:block; width:0; height:2px; background:currentColor;
+      transition:width 600ms var(--ease-out-quint) 120ms;
+    }
+    .label-tag.in::before { width:28px; }
+
+    /* ── scroll hint ── */
+    @keyframes scrollBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+    .scroll-hint { animation:scrollBounce 1.8s ease-in-out infinite; }
+
+    /* ── focus ── */
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    textarea:focus-visible, select:focus-visible {
+      outline:2px solid #F97316; outline-offset:2px; border-radius:6px;
+    }
+    ::selection { background:#DC2626; color:#FAF7F0; }
+
+    /* ── reduced motion ── */
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .bloom,.bloom-r,.bloom-l,.hero-bloom { opacity:1!important; filter:none!important; transform:none!important; transition:none; }
+      .marquee-track { animation:none; }
+      .btn-cta:hover,.card-lift:hover,.zoom-wrap:hover .zoom-img { transform:none; }
+      .scroll-hint { animation:none; }
+    }
+  </style>
+</head>
+<body class="bg-ink-950 text-cream-100 antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] bg-red-600 text-cream-100 font-semibold px-3 py-2 rounded">Ugrás a tartalomra</a>
+
+  <!-- scroll progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[55] pointer-events-none" aria-hidden="true">
+    <div id="progress" class="progress h-full w-full bg-gradient-to-r from-red-600 via-ember-500 to-gold-400"></div>
+  </div>
+
+  <div class="stripes h-1 w-full" aria-hidden="true"></div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header id="site-header" class="sticky top-0 z-40 bg-ink-950/85 backdrop-blur-xl border-b border-cream-100/5 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+
+      <a href="#" class="flex items-center gap-3 group" aria-label="Száraz István Gépi Földmunka — kezdőlap">
+        <!-- Morph target: invisible reference point -->
+        <span id="header-logo-ref" class="relative block w-11 h-11 sm:w-14 sm:h-14 shrink-0">
+          <span id="header-logo-visible"
+                class="absolute inset-0 opacity-0 transition-opacity duration-300"
+                style="transition-duration:400ms">
+            <img src="logo-transparent.png" alt="Száraz István Gépi Földmunka logó" class="w-full h-full object-contain"/>
+          </span>
+        </span>
+        <span id="header-name-visible"
+              class="leading-none hidden sm:block opacity-0 transition-opacity duration-300"
+              style="transition-duration:400ms">
+          <span class="block font-poster text-cream-100 text-lg tracking-wide">Száraz István</span>
+          <span class="block text-[10px] uppercase tracking-[0.28em] text-red-500 mt-1">Gépi Földmunka</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream-200/70" aria-label="Főmenü">
+        <a href="#services" class="hover:text-cream-100 transition">Szolgáltatások</a>
+        <a href="#about"    class="hover:text-cream-100 transition">Rólunk</a>
+        <a href="#projects" class="hover:text-cream-100 transition">Munkáink</a>
+        <a href="#contact"  class="hover:text-cream-100 transition">Kapcsolat</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+36303429310"
+           class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-cream-100/80 hover:text-ember-500 transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          +36 30 342 9310
+        </a>
+        <a href="#contact"
+           class="btn-cta inline-flex items-center gap-2 rounded-md bg-red-600 hover:bg-red-700 px-4 py-2.5 text-sm font-semibold text-cream-100 glow-red">
+          Árajánlat
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ LOGO MORPHER ═══════════════ -->
+  <!-- Fixed element that JS drives from hero-center → header-left -->
+  <div id="logo-morpher" aria-hidden="true">
+    <img src="logo-transparent.png" alt=""
+         style="filter:drop-shadow(0 16px 48px rgba(220,38,38,.55))"/>
+  </div>
+
+  <main id="main">
+
+    <!-- ═══════════════ HERO STAGE ═══════════════ -->
+    <!-- overflow-x:clip clips bg glows without creating a scroll container,
+         so sticky children still work relative to the viewport -->
+    <section id="hero-stage" class="relative bg-ink-950" style="min-height:250vh;overflow-x:clip">
+
+      <!-- bg textures — absolute, behind everything -->
+      <div class="absolute inset-0 bg-grid opacity-35 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-48 right-0 w-[700px] h-[700px] rounded-full bg-red-800/12 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 -left-48 w-[550px] h-[550px] rounded-full bg-ember-600/8 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Ghost: invisible placeholder that defines where the big logo starts -->
+      <div id="hero-logo-ghost"
+           class="absolute opacity-0 pointer-events-none"
+           style="left:50%;top:38vh;transform:translate(-50%,-50%);width:clamp(170px,40vw,300px);aspect-ratio:1/1"
+           aria-hidden="true"></div>
+
+      <!-- ── Hero text – sticky, blooms in then out as you scroll ── -->
+      <div id="hero-text"
+           class="sticky top-0 h-screen flex flex-col items-center justify-end text-center pb-14 px-4 pointer-events-none z-30">
+
+        <span class="hero-bloom" style="--i:0">
+          <span class="inline-flex items-center gap-2 rounded-full border border-red-700/40 bg-red-900/20 px-3 py-1 text-xs font-semibold text-red-400 mb-6">
+            <span class="relative flex w-2 h-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full w-2 h-2 bg-red-500"></span>
+            </span>
+            Szabad kapacitás — gyors visszajelzés
+          </span>
+        </span>
+
+        <h1 class="font-poster leading-none">
+          <span class="hero-bloom block text-cream-100"
+                style="--i:1; font-size:clamp(2.6rem,9.5vw,6.5rem)">Földmunka,</span>
+          <span class="hero-bloom block"
+                style="--i:2; font-size:clamp(2.6rem,9.5vw,6.5rem)">
+            ahogy <span class="text-red-600">kell.</span>
+          </span>
+        </h1>
+
+        <p class="hero-bloom mt-4 text-cream-200/55 max-w-xs sm:max-w-sm text-sm sm:text-base leading-relaxed" style="--i:3">
+          Alapásás · Tereprendezés · Közmű árokásás<br>Fix áron, időre, személyesen.
+        </p>
+
+        <div class="hero-bloom mt-7 flex flex-wrap justify-center gap-3" style="--i:4;pointer-events:auto">
+          <a href="#contact"
+             class="btn-cta inline-flex items-center gap-2 rounded-md bg-red-600 hover:bg-red-700 px-6 py-3.5 text-sm font-semibold text-cream-100 glow-red">
+            Ingyenes árajánlat
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </a>
+          <a href="tel:+36303429310"
+             class="btn-cta inline-flex items-center gap-2 rounded-md border border-cream-100/20 hover:border-ember-500/50 px-6 py-3.5 text-sm font-semibold text-cream-100">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+            +36 30 342 9310
+          </a>
+        </div>
+
+        <div class="hero-bloom mt-8 flex flex-col items-center gap-1.5 text-cream-300/30" style="--i:5" aria-hidden="true">
+          <span class="text-[9px] uppercase tracking-[0.35em]">Görgessen</span>
+          <svg class="scroll-hint w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- marquee -->
+    <div class="relative border-y border-cream-100/8 bg-ink-900 overflow-hidden marquee-pause">
+      <div class="flex whitespace-nowrap py-4 marquee-track">
+        <div class="flex shrink-0 items-center gap-10 px-6 text-cream-200/55 font-poster text-sm tracking-widest">
+          <span>Alapásás</span><span class="text-red-600">●</span>
+          <span>Tereprendezés</span><span class="text-red-600">●</span>
+          <span>Közmű árokásás</span><span class="text-red-600">●</span>
+          <span>Bontás</span><span class="text-red-600">●</span>
+          <span>Vízelvezetés</span><span class="text-red-600">●</span>
+          <span>Anyagszállítás</span><span class="text-red-600">●</span>
+          <span>Behajtó · bekötőút</span><span class="text-red-600">●</span>
+          <span>Telektisztítás</span><span class="text-red-600">●</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-10 px-6 text-cream-200/55 font-poster text-sm tracking-widest" aria-hidden="true">
+          <span>Alapásás</span><span class="text-red-600">●</span>
+          <span>Tereprendezés</span><span class="text-red-600">●</span>
+          <span>Közmű árokásás</span><span class="text-red-600">●</span>
+          <span>Bontás</span><span class="text-red-600">●</span>
+          <span>Vízelvezetés</span><span class="text-red-600">●</span>
+          <span>Anyagszállítás</span><span class="text-red-600">●</span>
+          <span>Behajtó · bekötőút</span><span class="text-red-600">●</span>
+          <span>Telektisztítás</span><span class="text-red-600">●</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SERVICES ═══════════════ -->
+    <section id="services" class="py-20 sm:py-28 bg-cream-50 text-ink-950 relative">
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bloom max-w-xl mb-12">
+          <p class="label-tag text-red-700">Szolgáltatások</p>
+          <h2 class="mt-5 font-poster text-4xl sm:text-5xl lg:text-6xl text-ink-950 leading-none">
+            Minden, amit a<br/><span class="text-red-700">telek kíván.</span>
+          </h2>
+        </div>
+
+        <div id="services-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Alapásás, alapozás</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Sávalap, lemezalap, pince — pontos mélységekkel, készen a betonozóknak.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M5 20V8l4-3 6 3 4-2v14"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Terület-előkészítés</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Humuszlehúzás, tuskózás, gyökértelenítés — a telek készen az építkezésre.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M6 6h12"/><path d="M9 18h6"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Tereprendezés</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Végleges szintezés és vízelvezetés. A víz az épülettől el — nem felé.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M6 18V9l3-4h6l3 4v9"/><path d="M9 12h6"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Közmű árokásás</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Víz, gáz, villany, szennyvíz — előírt mélységgel, biztonságos visszatöltéssel.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 16 16"/><path d="m20 4-16 16"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Bontás, törmelék</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Melléképületek, betonalapok, burkolatok bontása és elszállítása.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18"/><path d="M5 7v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Behajtó, bekötőút</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Útnyom, ágyazat és alapozás — olyan behajtó, amit nem mos el az első eső.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Vízelvezetés, drenázs</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Drénvezeték, szikkasztó, vízterelés — száraz telek és ház, minden évszakban.</p>
+          </article>
+
+          <article class="bloom stagger card-lift group relative rounded-xl border border-ink-950/10 bg-white p-6 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h13l4-4-4-4H3z"/><path d="M7 17v3"/><path d="M11 17v3"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Anyagszállítás</h3>
+            <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">Termőföld, sóder, homok, töltőanyag — pontos mennyiség, pontos időre.</p>
+          </article>
+
+          <article class="bloom stagger relative rounded-xl border-2 border-dashed border-red-600/35 bg-gradient-to-br from-red-50 to-cream-50 p-6">
+            <div class="w-11 h-11 rounded-lg bg-ink-950 text-red-500 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold text-ink-950">Egyedi munka?</h3>
+            <p class="mt-1.5 text-sm text-ink-600 leading-relaxed">Ha földmozgatásról van szó, jó eséllyel tudunk segíteni.</p>
+            <a href="#contact" class="mt-5 inline-flex items-center gap-1 text-sm font-bold text-red-700 hover:text-red-800 transition">
+              Kérdezzen rá →
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section id="about" class="py-20 sm:py-28 bg-ink-950 relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid opacity-25 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-red-700/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+
+        <div class="bloom-r">
+          <div class="relative rounded-2xl bg-gradient-to-br from-ink-800 to-ink-900 ring-1 ring-cream-100/8 p-8 overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-red-600/20 blur-2xl pointer-events-none"></div>
+            <img src="logo-transparent.png" alt=""
+                 class="relative w-full h-auto drop-shadow-[0_20px_60px_rgba(220,38,38,.4)]"/>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-4">
+            <div class="bloom stagger rounded-xl bg-ink-800 ring-1 ring-cream-100/8 p-5" style="--i:0">
+              <p class="text-[10px] uppercase tracking-wider text-cream-300/50">Tulajdonos</p>
+              <p class="font-poster text-xl text-cream-100 mt-1.5">Száraz István</p>
+              <p class="text-xs text-cream-300/45 mt-1">Minden munkán jelen.</p>
+            </div>
+            <div class="bloom stagger rounded-xl bg-ink-800 ring-1 ring-cream-100/8 p-5" style="--i:1">
+              <p class="text-[10px] uppercase tracking-wider text-cream-300/50">Vállalási körzet</p>
+              <p class="font-poster text-xl text-cream-100 mt-1.5">~50 km</p>
+              <p class="text-xs text-cream-300/45 mt-1">A telephely körzetében.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloom-l">
+          <p class="label-tag text-red-500">Rólunk</p>
+          <h2 class="mt-5 font-poster text-4xl sm:text-5xl lg:text-6xl text-cream-100 leading-none">
+            Kis csapat,<br/>nagy <span class="text-red-600">felelősség.</span>
+          </h2>
+          <p class="mt-6 text-cream-200/65 text-base leading-relaxed max-w-md">
+            Saját kezelésű vállalkozás — minden árajánlatot, ásást és visszatöltést
+            ugyanaz a személy intéz, aki a telefont is felveszi.
+          </p>
+
+          <ul class="mt-8 space-y-3">
+            <li class="bloom stagger flex items-start gap-3" style="--i:0">
+              <span class="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+              <span class="text-cream-100/80"><strong class="text-cream-100">Tulajdonos a helyszínen</strong> — közvetlen felelősség.</span>
+            </li>
+            <li class="bloom stagger flex items-start gap-3" style="--i:1">
+              <span class="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+              <span class="text-cream-100/80"><strong class="text-cream-100">Fix, tételes ajánlat</strong> — apró betűs rész nélkül.</span>
+            </li>
+            <li class="bloom stagger flex items-start gap-3" style="--i:2">
+              <span class="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+              <span class="text-cream-100/80"><strong class="text-cream-100">Rendben hagyott terület</strong> — a következő fázishoz kész.</span>
+            </li>
+            <li class="bloom stagger flex items-start gap-3" style="--i:3">
+              <span class="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+              <span class="text-cream-100/80"><strong class="text-cream-100">Modern géppark</strong> — feladathoz méretezve.</span>
+            </li>
+          </ul>
+
+          <a href="tel:+36303429310"
+             class="btn-cta mt-10 inline-flex items-center gap-2 rounded-md bg-red-600 hover:bg-red-700 px-6 py-3.5 text-sm font-semibold text-cream-100 glow-red">
+            Hívja Istvánt: +36 30 342 9310
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section id="projects" class="py-20 sm:py-28 bg-ink-1000 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="bloom flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="label-tag text-red-500">Munkáink</p>
+            <h2 class="mt-5 font-poster text-4xl sm:text-5xl lg:text-6xl text-cream-100 leading-none">
+              Ahol<br/><span class="text-red-600">földet mozgattunk.</span>
+            </h2>
+          </div>
+          <a href="#contact"
+             class="btn-cta shrink-0 inline-flex items-center gap-2 rounded-md border border-cream-100/20 hover:border-red-500 px-5 py-2.5 text-sm font-semibold text-cream-100">
+            Hasonló munkája van? <span class="text-red-500 ml-1">Árajánlat →</span>
+          </a>
+        </div>
+
+        <div id="projects-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+          <article class="bloom stagger card-lift zoom-wrap rounded-xl overflow-hidden border border-cream-100/10 bg-ink-900 hover:border-red-600/50 hover:shadow-2xl">
+            <div class="relative h-48 bg-ink-1000 overflow-hidden">
+              <svg viewBox="0 0 400 200" class="w-full h-full zoom-img" aria-hidden="true">
+                <rect width="400" height="200" fill="#0A0A0A"/>
+                <path d="M0 150 L100 130 L200 140 L300 110 L400 130 L400 200 L0 200Z" fill="#161616"/>
+                <rect x="60" y="100" width="80" height="50" fill="#DC2626"/>
+                <rect x="60" y="80" width="40" height="20" fill="#DC2626"/>
+                <rect x="160" y="60" width="60" height="90" fill="#F97316" opacity=".85"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-600 text-cream-100 uppercase tracking-wider">Alapozás</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-poster text-lg text-cream-100">Családi ház alapásás</h3>
+              <p class="mt-1.5 text-sm text-cream-200/55 leading-relaxed">180 m²-es sávalap és pinceásás, kitermelt föld kezeléssel.</p>
+              <div class="mt-3 flex items-center gap-3 text-xs text-cream-300/40"><span>Lakossági</span><span>·</span><span>4 napos munka</span></div>
+            </div>
+          </article>
+
+          <article class="bloom stagger card-lift zoom-wrap rounded-xl overflow-hidden border border-cream-100/10 bg-ink-900 hover:border-red-600/50 hover:shadow-2xl">
+            <div class="relative h-48 bg-ink-1000 overflow-hidden">
+              <svg viewBox="0 0 400 200" class="w-full h-full zoom-img" aria-hidden="true">
+                <rect width="400" height="200" fill="#0A0A0A"/>
+                <path d="M0 140 L400 100 L400 200 L0 200Z" fill="#161616"/>
+                <path d="M40 165 L360 130" stroke="#F97316" stroke-width="6"/>
+                <circle cx="80" cy="160" r="10" fill="#DC2626"/>
+                <circle cx="320" cy="135" r="10" fill="#DC2626"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-600 text-cream-100 uppercase tracking-wider">Bekötőút</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-poster text-lg text-cream-100">120 m-es zúzottköves bekötőút</h3>
+              <p class="mt-1.5 text-sm text-cream-200/55 leading-relaxed">Útnyom, szintezés, ágyazat — megfelelő tetőemelkedéssel.</p>
+              <div class="mt-3 flex items-center gap-3 text-xs text-cream-300/40"><span>Lakossági</span><span>·</span><span>2 napos munka</span></div>
+            </div>
+          </article>
+
+          <article class="bloom stagger card-lift zoom-wrap rounded-xl overflow-hidden border border-cream-100/10 bg-ink-900 hover:border-red-600/50 hover:shadow-2xl">
+            <div class="relative h-48 bg-ink-1000 overflow-hidden">
+              <svg viewBox="0 0 400 200" class="w-full h-full zoom-img" aria-hidden="true">
+                <rect width="400" height="200" fill="#0A0A0A"/>
+                <rect y="120" width="400" height="80" fill="#161616"/>
+                <path d="M40 180 L40 130 L60 130 L60 180 Z M120 180 L120 110 L140 110 L140 180 Z M220 180 L220 140 L240 140 L240 180 Z M320 180 L320 100 L340 100 L340 180 Z" fill="#F97316"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-600 text-cream-100 uppercase tracking-wider">Árokásás</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-poster text-lg text-cream-100">Közmű árokásás új építéshez</h3>
+              <p class="mt-1.5 text-sm text-cream-200/55 leading-relaxed">Víz, gáz és villany, jelzőszalaggal, homokágyon.</p>
+              <div class="mt-3 flex items-center gap-3 text-xs text-cream-300/40"><span>Lakossági</span><span>·</span><span>1 napos munka</span></div>
+            </div>
+          </article>
+
+          <article class="bloom stagger card-lift zoom-wrap rounded-xl overflow-hidden border border-cream-100/10 bg-ink-900 hover:border-red-600/50 hover:shadow-2xl">
+            <div class="relative h-48 bg-ink-1000 overflow-hidden">
+              <svg viewBox="0 0 400 200" class="w-full h-full zoom-img" aria-hidden="true">
+                <rect width="400" height="200" fill="#0A0A0A"/>
+                <path d="M0 160 Q200 100 400 160 L400 200 L0 200 Z" fill="#161616"/>
+                <path d="M50 150 Q200 110 350 150" fill="none" stroke="#DC2626" stroke-width="3"/>
+                <circle cx="200" cy="125" r="6" fill="#F97316"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-600 text-cream-100 uppercase tracking-wider">Tereprendezés</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-poster text-lg text-cream-100">Hátsókert tereprendezés</h3>
+              <p class="mt-1.5 text-sm text-cream-200/55 leading-relaxed">Vízgyűjtő kert átformálása szikkasztóval — vége a vizes pincének.</p>
+              <div class="mt-3 flex items-center gap-3 text-xs text-cream-300/40"><span>Lakossági</span><span>·</span><span>3 napos munka</span></div>
+            </div>
+          </article>
+
+          <article class="bloom stagger card-lift zoom-wrap rounded-xl overflow-hidden border border-cream-100/10 bg-ink-900 hover:border-red-600/50 hover:shadow-2xl">
+            <div class="relative h-48 bg-ink-1000 overflow-hidden">
+              <svg viewBox="0 0 400 200" class="w-full h-full zoom-img" aria-hidden="true">
+                <rect width="400" height="200" fill="#0A0A0A"/>
+                <path d="M0 150 L400 130 L400 200 L0 200Z" fill="#161616"/>
+                <rect x="40" y="100" width="60" height="50" fill="#F97316" opacity=".9"/>
+                <rect x="120" y="80" width="60" height="70" fill="#F97316" opacity=".9"/>
+                <rect x="200" y="110" width="60" height="40" fill="#F97316" opacity=".9"/>
+                <rect x="280" y="90" width="60" height="60" fill="#F97316" opacity=".9"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-600 text-cream-100 uppercase tracking-wider">Telektisztítás</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-poster text-lg text-cream-100">Telektisztítás és humusz lehúzása</h3>
+              <p class="mt-1.5 text-sm text-cream-200/55 leading-relaxed">Bozótos telek megtisztítása cserjéktől, tuskóktól, régi alapoktól.</p>
+              <div class="mt-3 flex items-center gap-3 text-xs text-cream-300/40"><span>Lakossági</span><span>·</span><span>2 napos munka</span></div>
+            </div>
+          </article>
+
+          <article class="bloom stagger card-lift zoom-wrap rounded-xl overflow-hidden border border-cream-100/10 bg-ink-900 hover:border-red-600/50 hover:shadow-2xl">
+            <div class="relative h-48 bg-ink-1000 overflow-hidden">
+              <svg viewBox="0 0 400 200" class="w-full h-full zoom-img" aria-hidden="true">
+                <rect width="400" height="200" fill="#0A0A0A"/>
+                <path d="M0 160 L400 160 L400 200 L0 200Z" fill="#161616"/>
+                <path d="M50 160 L60 120 L100 120 L120 160 Z M180 160 L195 100 L240 100 L255 160 Z M300 160 L315 130 L350 130 L365 160 Z" fill="#DC2626"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-600 text-cream-100 uppercase tracking-wider">Bontás</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-poster text-lg text-cream-100">Garázs és betonalap bontása</h3>
+              <p class="mt-1.5 text-sm text-cream-200/55 leading-relaxed">Elbontás, törmelék elszállítása, terület rendezve az új építéshez.</p>
+              <div class="mt-3 flex items-center gap-3 text-xs text-cream-300/40"><span>Lakossági</span><span>·</span><span>2 napos munka</span></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ WHY ═══════════════ -->
+    <section id="why" class="py-20 sm:py-28 bg-cream-50 text-ink-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="bloom max-w-xl mb-12">
+          <p class="label-tag text-red-700">Miért minket</p>
+          <h2 class="mt-5 font-poster text-4xl sm:text-5xl lg:text-6xl text-ink-950 leading-none">
+            Négy ok, amiért<br/><span class="text-red-700">visszahívnak.</span>
+          </h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div class="bloom stagger card-lift bg-white rounded-2xl p-6 border border-ink-950/8 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold">Gyorsaság</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Árajánlat 24 órán belül, kivitelezés napokon belül — nem heteken.</p>
+          </div>
+
+          <div class="bloom stagger card-lift bg-white rounded-2xl p-6 border border-ink-950/8 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 9.4 8 10 4.5-.6 8-5 8-10V6Z"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold">Pontosság</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Pontos mélység, tiszta gödörfal, sík terep. Mindig, minden munkán.</p>
+          </div>
+
+          <div class="bloom stagger card-lift bg-white rounded-2xl p-6 border border-ink-950/8 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold">Saját kezelés</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Istvánnal beszél telefonban, árajánlatnál és a helyszínen egyaránt.</p>
+          </div>
+
+          <div class="bloom stagger card-lift bg-white rounded-2xl p-6 border border-ink-950/8 hover:border-red-600 hover:shadow-xl">
+            <div class="card-icon w-11 h-11 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-extrabold">Fix ár</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Tételes, írásos ajánlat. Nincs meglepetés a számlán — soha.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CTA STRIP ═══════════════ -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-red-700 via-red-600 to-ember-600" aria-hidden="true"></div>
+      <div class="absolute inset-0 stripes opacity-[.06]" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 bloom-r">
+          <p class="font-poster text-3xl sm:text-4xl lg:text-5xl text-cream-100 leading-tight">
+            Készen áll a kezdésre?<br/>
+            <span class="bg-cream-100 text-ink-950 px-2">24 órán belül</span> árajánlatot adunk.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end bloom-l">
+          <a href="#contact"
+             class="btn-cta inline-flex items-center gap-2 rounded-md bg-ink-950 hover:bg-ink-800 px-6 py-4 text-base font-semibold text-cream-100">
+            Árajánlatot kérek
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </a>
+          <a href="tel:+36303429310"
+             class="btn-cta inline-flex items-center gap-2 rounded-md border-2 border-ink-950/80 hover:bg-ink-950 hover:text-cream-100 px-6 py-4 text-base font-semibold text-ink-950 transition-colors duration-200">
+            +36 30 342 9310
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FAQ ═══════════════ -->
+    <section class="py-20 sm:py-28 bg-cream-50 text-ink-950">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="bloom text-center mb-12">
+          <p class="label-tag text-red-700 justify-center">Kérdések</p>
+          <h2 class="mt-5 font-poster text-4xl sm:text-5xl text-ink-950 leading-none">Egyenes válaszok.</h2>
+        </div>
+
+        <div class="divide-y divide-ink-950/8 rounded-2xl border border-ink-950/10 bg-white shadow-sm overflow-hidden">
+
+          <details class="group bloom stagger" style="--i:0">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 p-6 list-none">
+              <span class="font-display font-extrabold text-ink-950">Milyen gyorsan tudnak nekikezdeni?</span>
+              <span class="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-ink-950/5 group-open:bg-red-600 group-open:text-cream-100 transition-all duration-300">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-ink-600 leading-relaxed">Az árajánlat elfogadásától általában egy héten belül helyszínre érünk. Sürgős esetben általában gyorsabban is be tudjuk illeszteni.</p>
+          </details>
+
+          <details class="group bloom stagger" style="--i:1">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 p-6 list-none">
+              <span class="font-display font-extrabold text-ink-950">Az árajánlat tényleg ingyenes és fix árú?</span>
+              <span class="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-ink-950/5 group-open:bg-red-600 group-open:text-cream-100 transition-all duration-300">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-ink-600 leading-relaxed">Igen — a helyszíni felmérés és az árajánlat ingyenes, kötelezettség nélkül. Írásban, fix áron, tételesen adjuk.</p>
+          </details>
+
+          <details class="group bloom stagger" style="--i:2">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 p-6 list-none">
+              <span class="font-display font-extrabold text-ink-950">Mi van váratlan helyszíni helyzet esetén?</span>
+              <span class="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-ink-950/5 group-open:bg-red-600 group-open:text-cream-100 transition-all duration-300">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-ink-600 leading-relaxed">Megállunk, dokumentálunk és felhívjuk Önt. A számlán nincsenek meglepetés tételek — soha.</p>
+          </details>
+
+          <details class="group bloom stagger" style="--i:3">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 p-6 list-none">
+              <span class="font-display font-extrabold text-ink-950">Vállalnak kis magánmunkákat is?</span>
+              <span class="shrink-0 w-9 h-9 grid place-items-center rounded-full bg-ink-950/5 group-open:bg-red-600 group-open:text-cream-100 transition-all duration-300">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-ink-600 leading-relaxed">Igen. Ugyanolyan gondossággal dolgozunk egy egynapos kertrendezésen, mint egy többhetes alapásáson.</p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section id="contact" class="py-20 sm:py-28 bg-ink-1000 relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid opacity-22 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-32 right-0 w-[500px] h-[500px] rounded-full bg-red-700/12 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+
+        <div class="bloom-r">
+          <p class="label-tag text-red-500">Kapcsolat</p>
+          <h2 class="mt-5 font-poster text-4xl sm:text-5xl lg:text-6xl text-cream-100 leading-none">
+            Beszéljünk a<br/><span class="text-red-600">projektjéről.</span>
+          </h2>
+          <p class="mt-5 text-cream-200/60 text-base max-w-sm">Írjon vagy hívjon közvetlenül. Egy munkanapon belül válaszolunk.</p>
+
+          <ul class="mt-10 space-y-5">
+            <li class="bloom stagger flex items-center gap-4" style="--i:0">
+              <span class="shrink-0 w-12 h-12 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center glow-red">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-cream-300/45">Telefon</p>
+                <a href="tel:+36303429310" class="font-poster text-2xl text-cream-100 hover:text-red-500 transition">+36 30 342 9310</a>
+              </div>
+            </li>
+            <li class="bloom stagger flex items-center gap-4" style="--i:1">
+              <span class="shrink-0 w-12 h-12 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center glow-red">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </span>
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-cream-300/45">Facebook</p>
+                <a href="https://www.facebook.com/profile.php?id=61587585201371" target="_blank" rel="noopener"
+                   class="font-poster text-2xl text-cream-100 hover:text-red-500 transition">Facebook oldal</a>
+              </div>
+            </li>
+            <li class="bloom stagger flex items-center gap-4" style="--i:2">
+              <span class="shrink-0 w-12 h-12 rounded-lg bg-red-600 text-cream-100 flex items-center justify-center glow-red">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-cream-300/45">Munkaidő · Körzet</p>
+                <p class="font-poster text-xl text-cream-100">H–P · 7:00–18:00 · ~50 km</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bloom-l">
+          <form class="rounded-2xl bg-cream-50 text-ink-950 p-7 sm:p-9 shadow-2xl"
+                onsubmit="event.preventDefault(); document.getElementById('thanks').classList.remove('hidden'); this.reset();"
+                aria-label="Árajánlat kérés">
+            <h3 class="font-poster text-2xl sm:text-3xl">Ingyenes árajánlat</h3>
+            <p class="mt-1 text-sm text-ink-500">Töltse ki — egy munkanapon belül válaszolunk.</p>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="block text-sm font-semibold text-ink-950">Teljes név <span class="text-red-700">*</span></label>
+                <input id="name" name="name" type="text" required autocomplete="name"
+                       class="mt-1 w-full rounded-lg border border-ink-950/15 bg-white px-3 py-3 text-sm focus:border-red-600 focus:outline-none transition"
+                       placeholder="Példa Anna"/>
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-ink-950">Telefonszám <span class="text-red-700">*</span></label>
+                <input id="phone" name="phone" type="tel" required autocomplete="tel"
+                       class="mt-1 w-full rounded-lg border border-ink-950/15 bg-white px-3 py-3 text-sm focus:border-red-600 focus:outline-none transition"
+                       placeholder="+36 ..."/>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="service" class="block text-sm font-semibold text-ink-950">Igényelt szolgáltatás</label>
+                <select id="service" name="service"
+                        class="mt-1 w-full rounded-lg border border-ink-950/15 bg-white px-3 py-3 text-sm focus:border-red-600 focus:outline-none transition">
+                  <option>Alapásás, alapozás</option>
+                  <option>Terület-előkészítés</option>
+                  <option>Tereprendezés</option>
+                  <option>Közmű árokásás</option>
+                  <option>Bontás, törmelék</option>
+                  <option>Behajtó / bekötőút</option>
+                  <option>Vízelvezetés, drenázs</option>
+                  <option>Anyagszállítás</option>
+                  <option>Egyéb / nem tudom</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="message" class="block text-sm font-semibold text-ink-950">A munka részletei <span class="text-red-700">*</span></label>
+                <textarea id="message" name="message" rows="4" required
+                          class="mt-1 w-full rounded-lg border border-ink-950/15 bg-white px-3 py-3 text-sm focus:border-red-600 focus:outline-none transition resize-none"
+                          placeholder="Pár mondat a munkáról, helyszínről és időzítésről."></textarea>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+              <p class="text-xs text-ink-400">Adatait kizárólag a kapcsolatfelvételhez használjuk.</p>
+              <button type="submit"
+                      class="btn-cta inline-flex justify-center items-center gap-2 rounded-lg bg-red-600 hover:bg-red-700 px-6 py-3.5 text-sm font-semibold text-cream-100 glow-red">
+                Üzenet küldése
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <div id="thanks" class="hidden mt-5 rounded-lg bg-red-50 border border-red-200 p-4 text-sm text-ink-950" role="status" aria-live="polite">
+              <strong class="font-semibold">Köszönjük — megkaptuk!</strong> Egy munkanapon belül felvesszük Önnel a kapcsolatot.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-ink-950 text-cream-200/55 border-t border-cream-100/8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-8 sm:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <img src="logo-transparent.png" alt="Logó" class="w-10 h-10 object-contain opacity-75"/>
+          <div>
+            <p class="font-poster text-cream-100 text-base">Száraz István</p>
+            <p class="text-[10px] uppercase tracking-[0.28em] text-red-500">Gépi Földmunka</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed">Saját kezelésű gépi földmunka — pontosan, fix áron.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-cream-100 text-sm mb-3">Szolgáltatások</p>
+        <ul class="space-y-1.5 text-sm">
+          <li><a href="#services" class="hover:text-red-500 transition">Alapásás</a></li>
+          <li><a href="#services" class="hover:text-red-500 transition">Tereprendezés</a></li>
+          <li><a href="#services" class="hover:text-red-500 transition">Közmű árokásás</a></li>
+          <li><a href="#services" class="hover:text-red-500 transition">Bontás · Behajtó · Drenázs</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-cream-100 text-sm mb-3">Elérhetőség</p>
+        <ul class="space-y-1.5 text-sm">
+          <li><a href="tel:+36303429310" class="hover:text-red-500 transition">+36 30 342 9310</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61587585201371" target="_blank" rel="noopener" class="hover:text-red-500 transition">Facebook oldal</a></li>
+          <li class="text-cream-300/35 text-xs pt-1">Hétfő–Péntek · 7:00–18:00</li>
+        </ul>
+        <a href="#contact" class="btn-cta mt-5 inline-flex items-center gap-2 rounded-lg bg-red-600 hover:bg-red-700 px-4 py-2.5 text-sm font-semibold text-cream-100 glow-red">Ingyenes árajánlat</a>
+      </div>
+    </div>
+    <div class="border-t border-cream-100/8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-cream-300/35">
+        <p>© <span id="yr"></span> Száraz István Gépi Földmunka. Minden jog fenntartva.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* year */
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ══════════════════════════════════════════
+       LOGO MORPH — big hero logo → header logo
+       Scroll-driven: 0 to heroStageH * 0.78
+       ══════════════════════════════════════════ */
+    (() => {
+      const morpher        = document.getElementById('logo-morpher');
+      const heroGhost      = document.getElementById('hero-logo-ghost');
+      const headerRef      = document.getElementById('header-logo-ref');
+      const headerLogoVis  = document.getElementById('header-logo-visible');
+      const headerNameVis  = document.getElementById('header-name-visible');
+      const heroStage      = document.getElementById('hero-stage');
+      // Hero text elements driven by scroll (same animation as logo morph)
+      const heroBloomEls   = Array.from(document.querySelectorAll('.hero-bloom'));
+
+      function lerp(a, b, t)    { return a + (b - a) * t; }
+      function easeInOut(t)     { return t < .5 ? 2*t*t : -1+(4-2*t)*t; }
+      function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }
+
+      // Cached measurements (updated on resize)
+      let heroGhostCX, heroGhostCY, heroGhostSz;
+      let headerRefCX, headerRefCY, headerRefSz;
+      let heroStageH;
+      let measured = false;
+
+      function measure() {
+        const gh = heroGhost.getBoundingClientRect();
+        heroGhostCX = gh.left + gh.width  / 2 + window.scrollX;
+        heroGhostCY = gh.top  + gh.height / 2 + window.scrollY;
+        heroGhostSz = gh.width;
+
+        const hr = headerRef.getBoundingClientRect();
+        headerRefCX = hr.left + hr.width  / 2;
+        headerRefCY = hr.top  + hr.height / 2;
+        headerRefSz = hr.width;
+
+        heroStageH = heroStage.offsetHeight;
+        measured = true;
+      }
+
+      function update() {
+        if (!measured) return;
+        const sy  = window.scrollY;
+        const vh  = window.innerHeight;
+
+        // Logo morph: completes over the first 78% of a viewport height of scroll
+        const morphEnd = vh * 0.78;
+        const p  = clamp(sy / morphEnd, 0, 1);
+        const e  = easeInOut(p);
+
+        // ── Logo morph ──
+        if (p >= 1) {
+          morpher.style.display       = 'none';
+          headerLogoVis.style.opacity = '1';
+          headerNameVis.style.opacity = '1';
+        } else {
+          morpher.style.display = 'block';
+          const startCX = heroGhostCX - window.scrollX;
+          const startCY = heroGhostCY - sy;
+          const curCX = lerp(startCX, headerRefCX, e);
+          const curCY = lerp(startCY, headerRefCY, e);
+          const curSz = lerp(heroGhostSz, headerRefSz, e);
+          morpher.style.width  = curSz + 'px';
+          morpher.style.height = curSz + 'px';
+          morpher.style.left   = (curCX - curSz / 2) + 'px';
+          morpher.style.top    = (curCY - curSz / 2) + 'px';
+          // Header logo fades in during last 25% of the morph
+          const fade = clamp((p - 0.75) / 0.25, 0, 1);
+          headerLogoVis.style.opacity = fade;
+          headerNameVis.style.opacity = fade;
+        }
+
+        // ── Hero text: appear then disappear ──
+        // Appear: staggered bloom-in after logo morph completes
+        // Disappear: reversed stagger (last element first), faster
+        const numEls         = heroBloomEls.length;         // 6
+        const revealRange    = vh * 0.14;                   // scroll distance per element reveal
+        const appearStagger  = 55;                          // px between each element's start
+        const holdScroll     = vh * 0.18;                   // hold time before disappear
+        const disappearRange = vh * 0.07;                   // faster disappear
+        const disappearStagger = 38;                        // px between each element's disappear
+
+        // When does the last element finish appearing?
+        const lastAppearEnd  = morphEnd + (numEls - 1) * appearStagger + revealRange;
+        // Disappear begins after a hold period
+        const disappearStart = lastAppearEnd + holdScroll;
+
+        const heroText = document.getElementById('hero-text');
+        let anyVisible = false;
+
+        heroBloomEls.forEach((el, idx) => {
+          // Appear phase
+          const aStart   = morphEnd + idx * appearStagger;
+          const appearP  = easeInOut(clamp((sy - aStart) / revealRange, 0, 1));
+
+          // Disappear phase — reversed order (last element disappears first)
+          const dStart     = disappearStart + (numEls - 1 - idx) * disappearStagger;
+          const disappearP = easeInOut(clamp((sy - dStart) / disappearRange, 0, 1));
+
+          // Combined: appear up, hold, then disappear (mirror)
+          const prog = Math.min(appearP, 1 - disappearP);
+
+          el.style.opacity   = prog;
+          el.style.transform = `scale(${lerp(0.55, 1, prog)})`;
+          el.style.filter    = `blur(${lerp(20, 0, prog)}px)`;
+
+          if (prog > 0) anyVisible = true;
+        });
+
+        // Disable pointer-events on text when fully invisible (prevents blocking scroll)
+        if (heroText) {
+          heroText.style.pointerEvents = anyVisible ? '' : 'none';
+        }
+      }
+
+      // Wait for fonts / layout to settle
+      window.addEventListener('load', () => { measure(); update(); });
+      window.addEventListener('resize', () => { measure(); update(); });
+      window.addEventListener('scroll', update, { passive: true });
+
+      // Immediate init (may be approximate before fonts load)
+      requestAnimationFrame(() => { measure(); update(); });
+    })();
+
+    /* ══════════════════════════════════════════
+       BLOOM / BLOOM-R / BLOOM-L + LABEL-TAG
+       IntersectionObserver reveal
+       ══════════════════════════════════════════ */
+    (() => {
+      const els = document.querySelectorAll('.bloom, .bloom-r, .bloom-l, .label-tag');
+
+      // Auto-stagger grid children
+      document.querySelectorAll('#services-grid, #projects-grid').forEach(parent => {
+        parent.querySelectorAll(':scope > .bloom').forEach((el, i) => {
+          if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', i);
+        });
+      });
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+      els.forEach(el => io.observe(el));
+    })();
+
+    /* ══════════════════════════════════════════
+       SCROLL PROGRESS BAR
+       ══════════════════════════════════════════ */
+    (() => {
+      const bar = document.getElementById('progress');
+      let ticking = false;
+      const tick = () => {
+        const d = document.documentElement;
+        const max = d.scrollHeight - d.clientHeight;
+        bar.style.transform = `scaleX(${max > 0 ? d.scrollTop / max : 0})`;
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(tick); ticking = true; }
+      }, { passive: true });
+    })();
+
+    /* ══════════════════════════════════════════
+       HEADER SHADOW ON SCROLL
+       ══════════════════════════════════════════ */
+    (() => {
+      const h = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        h.classList.toggle('shadow-2xl', window.scrollY > 80);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
